@@ -28,6 +28,8 @@ const INVENTORY = [
  */
 function getIds(items) {
   // TODO
+  return items.map(item => item.id)
+
 }
 
 /**
@@ -36,6 +38,7 @@ function getIds(items) {
  */
 function getCategories(items) {
   // TODO
+  items.map(item => item.category)
 }
 
 /**
@@ -49,14 +52,17 @@ function getCategories(items) {
  */
 function getSkus(items) {
   // TODO
+ return items.map(item => {
+  return `${item.id}#${item.name}#${item.name.length}`});
 }
 
 /**
  * @param {Item[]} items
  * @returns {Item[]} all items in the "fruit" category
  */
-function getFruits(items) {
+function getFruits(items) { 
   // TODO
+  return items.filter(item => item.category === "fruit");
 }
 
 /**
@@ -66,6 +72,8 @@ function getFruits(items) {
  */
 function getItemsByCategory(items, category) {
   // TODO
+  return items.filter (items => items.category === category);
+
 }
 
 /**
@@ -75,6 +83,7 @@ function getItemsByCategory(items, category) {
  */
 function getCheapItems(items) {
   // TODO
+  return items.filter (items => items.price <= 2.50 );
 }
 
 /**
@@ -83,20 +92,21 @@ function getCheapItems(items) {
  */
 function countItems(items) {
   // TODO
+  return items.reduce((total, items)=> total + item.quanity, 0)
 }
-
 /**
+ * 
  * @param {Item[]} items
  * @returns {number} the cost of purchasing every single item
  */
 function getTotalCost(items) {
   // TODO
+  return items.reduce((cost, items)=> + items.price, 0)
 }
-
 /**
  * @param {Item[]} items
  * @returns {Item} the item with the highest price
  */
 function getMostExpensiveItem(items) {
   // TODO
-}
+  
